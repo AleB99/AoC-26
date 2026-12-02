@@ -2,8 +2,8 @@
 
 - The solutions are optimized - as much as I could do ヽ( ‘ω’ )ﾉ
 
-- The results written at the end of each file are related to **my** input file,
-  but nevertheless they **are** general and not specific to my input file
+- The results written at the end of each file are related to _my_ input file,
+  but nevertheless the solutions _are_ general and not specific to my input file
 
 ## How to run?
 

@@ -41,24 +41,18 @@ So, in this example, the total number of instructions required to produce every 
 Figure out the fewest number of instructions required to reprint each barcode in the list. What is the total number of required instructions?
 """
 
-barcodes = []
-
 def calc_instructions(barcode: str) -> int:
-    n = len(barcode)
-    a = [1] * (n + 1)
-    a[0] = 0
-    for i in range(0, n):
-        for j in range(i, n):
-           if barcode[i] != barcode[j] and barcode[i] != '?' and barcode[j] != '?':
-               a[j-i] = 0
-               for k in range(1, j-i+1):
-                   if (j-i) % k == 0:
-                       a[k] = 0
-    for i, x in enumerate(a):
-        if x == 1:
-            return i
+    for n in range(1, len(barcode) + 1):
+        flag = True
+        for i in range(len(barcode)):
+            for j in range(i, len(barcode), n):
+                if barcode[i] != barcode[j] and barcode[i] != '?' and barcode[j] != '?':
+                    flag = False
+                    break
+        if flag:
+            return n
             
-      
+barcodes = []    
 
 with open("../input.txt") as f:
     for line in f:
@@ -69,3 +63,7 @@ for barcode in barcodes:
     instructions += calc_instructions(barcode)
 
 print(instructions)
+
+"""
+Solution: 7754
+"""

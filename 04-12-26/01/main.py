@@ -41,15 +41,23 @@ So, in this example, the total number of instructions required to produce every 
 Figure out the fewest number of instructions required to reprint each barcode in the list. What is the total number of required instructions?
 """
 
+def is_valid(barcode: str, n: int) -> bool:
+    for col in range(n):
+        first_color = None  
+        for i in range(col, len(barcode), n):
+            color = barcode[i]
+            if color == '?':
+                continue               
+            if first_color is None:
+                first_color = color      
+            elif color != first_color:
+                return False              
+    return True
+
+
 def calc_instructions(barcode: str) -> int:
     for n in range(1, len(barcode) + 1):
-        flag = True
-        for i in range(len(barcode)):
-            for j in range(i, len(barcode), n):
-                if barcode[i] != barcode[j] and barcode[i] != '?' and barcode[j] != '?':
-                    flag = False
-                    break
-        if flag:
+        if is_valid(barcode, n):
             return n
             
 barcodes = []    

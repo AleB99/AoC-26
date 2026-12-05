@@ -80,7 +80,7 @@ This map contains 30 squares:
 
 Analyze your map of all the trees in the area. How many squares does the map contain?
 """
-
+"""
 def calc_squares(i: int, j: int) -> int:
     if matrix[i][j] == '.':
         return 0
@@ -98,7 +98,7 @@ def square(leftT: tuple, bottomT: tuple, diagonalT:tuple) -> int:
         return 0 + square((leftT[0]+1, leftT[1]), (bottomT[0]+1, bottomT[1]+1), (diagonalT[0], diagonalT[1]+1))
     
     return 1 + square((leftT[0]+1, leftT[1]), (bottomT[0]+1, bottomT[1]+1), (diagonalT[0], diagonalT[1]+1))
-        
+"""        
 
 matrix = []
 
